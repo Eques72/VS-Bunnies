@@ -22,5 +22,8 @@
     <Reference Include="PetAI">
         <HintPath>../BunnyPet/external/PetAI.dll</HintPath>
     </Reference>
+    <Reference Include="0Harmony">
+        <HintPath>$(VINTAGE_STORY)/Lib/0Harmony.dll</HintPath>
+    </Reference>
   </ItemGroup>
 </Project>

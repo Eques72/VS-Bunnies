@@ -1,68 +1,50 @@
-﻿using Vintagestory.API.Client;
-using Vintagestory.API.Server;
-using Vintagestory.API.Config;
+﻿using HarmonyLib;
+using System;
 using Vintagestory.API.Common;
 
 namespace BunnyPet;
 
-public class BunConfig
+public sealed class BunConfig
 {
-    public static BunConfig Config;
-    //radius
-    //strenght
-    //targetable
-};
+    public float TemporalProtectionRadius { get; set; } = 6f;
+    public float TemporalStabilityLossReductionPercent { get; set; } = 0.5f;
+    public bool TemporalProtectionDebug { get; set; } = false;
+}
 
-public class BunnyPetModSystem : ModSystem
+public sealed class BunnyPetModSystem : ModSystem
 {
-    // Called on server and client
-    // Useful for registering block/entity classes on both sides
+    internal static BunConfig Config { get; private set; } = new();
+
+    private const string HarmonyId = "bunnypet.temporalprotection";
+    private Harmony? harmony;
+
     public override void Start(ICoreAPI api)
     {
         base.Start(api);
-        Mod.Logger.Notification("Hello from template mod Start: " + api.Side);
-        api.RegisterEntityBehaviorClass(
-            "pettemporalaura",
-            typeof(EntityBehaviorPetTemporalAura)
-        );
-
-        api.RegisterEntityBehaviorClass(
-            "temporaldebug",
-            typeof(EntityBehaviorTemporalDebug)
-        );
+        api.RegisterEntityBehaviorClass("pettemporalprotection", typeof(EntityBehaviorPetTemporalProtection));
 
         try
         {
-            var Config = api.LoadModConfig<BunConfig>("bunconfig.json");
-            if (Config != null)
-            {
-                api.Logger.Notification("BunnyPet Config has been loaded.");
-                BunConfig.Config = Config;
-            }
-            else
-            {
-                api.Logger.Notification("No BunnyPet Config specified. Falling back to default settings.");
-                BunConfig.Config = new();
-            }
+            Config = api.LoadModConfig<BunConfig>("bunconfig.json") ?? new BunConfig();
+            api.Logger.Event("Loaded BunnyPet configuration.");
         }
         catch
         {
-            BunConfig.Config = new();
-            api.Logger.Error("Failed to load custom mod configuration. Falling back to default settings.");
+            Config = new BunConfig();
+            api.Logger.Error("Failed to load BunnyPet configuration. Falling back to defaults.");
         }
-        finally
-        {
-            api.StoreModConfig(BunConfig.Config, "bunconfig.json");
-        }
+
+        Config.TemporalProtectionRadius = Math.Clamp(Config.TemporalProtectionRadius, 0.5f, 100f);
+        Config.TemporalStabilityLossReductionPercent = Math.Clamp(Config.TemporalStabilityLossReductionPercent, 0f, 1f);
+        api.StoreModConfig(Config, "bunconfig.json");
+
+        harmony = new Harmony(HarmonyId);
+        harmony.PatchAll();
     }
 
-    public override void StartServerSide(ICoreServerAPI api)
+    public override void Dispose()
     {
-        Mod.Logger.Notification("Hello from template mod server side: " + Lang.Get("bunnypet:hello"));
-    }
-
-    public override void StartClientSide(ICoreClientAPI api)
-    {
-        Mod.Logger.Notification("Hello from template mod client side: " + Lang.Get("bunnypet:hello"));
+        harmony?.UnpatchAll(HarmonyId);
+        base.Dispose();
     }
 }

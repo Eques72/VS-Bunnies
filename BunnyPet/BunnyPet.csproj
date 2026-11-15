@@ -20,6 +20,9 @@
         <HintPath>external/PetAI.dll</HintPath>
         <Private>false</Private>
     </Reference>
+    <Reference Include="0Harmony">
+        <HintPath>$(VINTAGE_STORY)/Lib/0Harmony.dll</HintPath>
+    </Reference>
 </ItemGroup>
 
 <ItemGroup>
