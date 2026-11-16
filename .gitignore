@@ -9,6 +9,7 @@
 
 *.zip
 external/
+HANDOFF.md
 
 # User-specific files
 *.rsuser
