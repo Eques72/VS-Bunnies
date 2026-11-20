@@ -10,7 +10,8 @@ public static class TemporalStabilityPatch
     [HarmonyPrefix]
     public static void Prefix(EntityBehaviorTemporalStabilityAffected __instance, Entity ___entity)
     {
-        if (___entity.WatchedAttributes.GetBool(TemporalProtectionSystem.ActiveAttribute) &&
+        if (BunnyPetModSystem.Config.TemporalProtection &&
+            ___entity.WatchedAttributes.GetBool(TemporalProtectionSystem.ActiveAttribute) &&
             __instance.TempStabChangeVelocity < 0)
         {
             var rawVelocity = __instance.TempStabChangeVelocity;

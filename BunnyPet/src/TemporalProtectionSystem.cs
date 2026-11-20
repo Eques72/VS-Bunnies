@@ -29,8 +29,15 @@ public sealed class TemporalProtectionSystem : ModSystem
 
     public override void StartServerSide(ICoreServerAPI api)
     {
-        Instance = this;
         this.api = api;
+
+        if (!BunnyPetModSystem.Config.TemporalProtection)
+        {
+            ClearRuntimeState();
+            return;
+        }
+
+        Instance = this;
         RebuildOwnerSet();
         api.Event.PlayerNowPlaying += OnPlayerNowPlaying;
         api.Event.PlayerLeave += OnPlayerLeave;
@@ -41,6 +48,8 @@ public sealed class TemporalProtectionSystem : ModSystem
 
     public override void Dispose()
     {
+        ClearRuntimeState();
+
         if (refreshListenerId != 0)
         {
             api?.Event.UnregisterGameTickListener(refreshListenerId);
@@ -63,6 +72,27 @@ public sealed class TemporalProtectionSystem : ModSystem
         }
 
         base.Dispose();
+    }
+
+    private void ClearRuntimeState()
+    {
+        if (api != null)
+        {
+            foreach (var player in api.World.AllOnlinePlayers)
+            {
+                player.Entity.WatchedAttributes.SetBool(ActiveAttribute, false);
+                player.Entity.WatchedAttributes.SetDouble(MultiplierAttribute, 1);
+            }
+        }
+
+        ownerUids.Clear();
+        selectedBunnyByPlayer.Clear();
+        lastVelocityLogMs.Clear();
+
+        if (ReferenceEquals(Instance, this))
+        {
+            Instance = null;
+        }
     }
 
     internal void OnOwnerAssigned(string ownerId)
