@@ -80,8 +80,7 @@ public sealed class TemporalProtectionSystem : ModSystem
         {
             foreach (var player in api.World.AllOnlinePlayers)
             {
-                player.Entity.WatchedAttributes.SetBool(ActiveAttribute, false);
-                player.Entity.WatchedAttributes.SetDouble(MultiplierAttribute, 1);
+                ClearPlayerState(player);
             }
         }
 
@@ -95,6 +94,13 @@ public sealed class TemporalProtectionSystem : ModSystem
         }
     }
 
+    private void ClearPlayerState(IServerPlayer player)
+    {
+        player.Entity.WatchedAttributes.SetBool(ActiveAttribute, false);
+        player.Entity.WatchedAttributes.SetDouble(MultiplierAttribute, 1);
+        selectedBunnyByPlayer.Remove(player.Entity.EntityId);
+    }
+
     internal void OnOwnerAssigned(string ownerId)
     {
         if (!string.IsNullOrEmpty(ownerId))
@@ -105,6 +111,8 @@ public sealed class TemporalProtectionSystem : ModSystem
 
     private void OnPlayerNowPlaying(IServerPlayer player)
     {
+        ClearPlayerState(player);
+
         if (HasLoadedOwnedBunny(player.PlayerUID))
         {
             ownerUids.Add(player.PlayerUID);
@@ -113,8 +121,8 @@ public sealed class TemporalProtectionSystem : ModSystem
 
     private void OnPlayerLeave(IServerPlayer player)
     {
+        ClearPlayerState(player);
         ownerUids.Remove(player.PlayerUID);
-        selectedBunnyByPlayer.Remove(player.Entity.EntityId);
     }
 
     private void RefreshProtection(float deltaTime)
