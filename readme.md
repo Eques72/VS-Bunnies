@@ -14,7 +14,7 @@ Requirements:
 - [ ] Adding an option to block baby bunny growth
 - [ ] Create additional interactions with bunnies
 - [X] Create a configuration file
-- [ ] Slower sanity drain near pet bunnies
+- [X] Slower sanity drain near pet bunnies
 - [ ] Add practical usage for tamed Bunnies, e.g. early spotting of wolves and warning squeaks 
 
 ## Compatibility

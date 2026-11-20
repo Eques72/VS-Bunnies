@@ -1,6 +1,8 @@
 ﻿using HarmonyLib;
+using PetAI;
 using System;
 using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
 
 namespace BunnyPet;
 
@@ -9,11 +11,25 @@ public sealed class BunConfig
     public float TemporalProtectionRadius { get; set; } = 6f;
     public float TemporalStabilityLossReductionPercent { get; set; } = 0.5f;
     public bool TemporalProtectionDebug { get; set; } = false;
+    public bool IsImmortal { get; set; } = false;
+    public bool BlockGrowth { get; set; } = false;
+    public bool TemporalProtection { get; set; } = true;
 }
 
 public sealed class BunnyPetModSystem : ModSystem
 {
     internal static BunConfig Config { get; private set; } = new();
+
+    internal static bool IsBunny(Entity entity)
+    {
+        return entity.Code.Domain.Equals("bunnypet", StringComparison.OrdinalIgnoreCase)
+            && entity.Code.Path.StartsWith("bunny-", StringComparison.OrdinalIgnoreCase);
+    }
+
+    internal static bool HasOwner(Entity entity)
+    {
+        return !string.IsNullOrEmpty(entity.GetBehavior<EntityBehaviorTameable>()?.OwnerId);
+    }
 
     private const string HarmonyId = "bunnypet.temporalprotection";
     private Harmony? harmony;

@@ -14,6 +14,9 @@ Adds code and properties related to this entity.
 
 Do not edit generated output in `BunnyPet/bin/`, `BunnyPet/obj/`, or `Releases/`.
 
+# Guidlines
+- If you unsure of how underlying code or api works, dont just say that you are unsure, instead spend resources on docs/code/web search 
+
 ## Prerequisites
 
 - .NET 10 SDK.
