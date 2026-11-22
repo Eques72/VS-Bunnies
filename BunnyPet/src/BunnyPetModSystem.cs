@@ -26,6 +26,12 @@ public sealed class BunnyPetModSystem : ModSystem
             && entity.Code.Path.StartsWith("bunny-", StringComparison.OrdinalIgnoreCase);
     }
 
+    internal static bool IsBabyBunny(Entity entity)
+    {
+        return IsBunny(entity)
+            && entity.Code.Path.Contains("-baby-", StringComparison.OrdinalIgnoreCase);
+    }
+
     internal static bool HasOwner(Entity entity)
     {
         return !string.IsNullOrEmpty(entity.GetBehavior<EntityBehaviorTameable>()?.OwnerId);
