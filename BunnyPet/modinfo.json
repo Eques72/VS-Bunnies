@@ -4,8 +4,8 @@
     "modid": "bunnypet",
     "name": "Pet Bunny",
     "authors": ["Eques72"],
-    "description" : "Have your fluffy friends as pets. Hares are now tamable. Requires Pet Ai.",
-    "version": "1.0.4",
+    "description" : "Have your fluffy friends as pets. Customisable benefits from taming.",
+    "version": "1.1.0",
     "dependencies": {
         "game": "1.22.0",
         "survival": "1.22.0",
