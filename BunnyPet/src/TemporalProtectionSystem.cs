@@ -17,9 +17,9 @@ public sealed class TemporalProtectionSystem : ModSystem
     internal const string ActiveAttribute = "bunnypet:temporalprotectionactive";
     internal const string MultiplierAttribute = "bunnypet:temporalprotectionmultiplier";
 
-    private const int RefreshIntervalMs = 2200;
+    private const int RefreshIntervalMs = 4400;
     private const int OwnerReconcileIntervalMs = 10 * 60 * 1000; //10 min
-    private const long DebugLogIntervalMs = 1000;
+    private const long DebugLogIntervalMs = 2000;
     private static readonly Dictionary<long, long> lastVelocityLogMs = new();
     private readonly Dictionary<long, long> selectedBunnyByPlayer = new();
     private ICoreServerAPI? api;
@@ -272,6 +272,8 @@ public sealed class TemporalProtectionSystem : ModSystem
     //Debug
     private void RegisterCommands(ICoreServerAPI api)
     {
+        if(!BunnyPetModSystem.Config.TemporalProtectionDebug)
+            return;
         api.ChatCommands.Create("bunnypet")
             .WithDescription("BunnyPet debug controls")
             .RequiresPrivilege(Privilege.controlserver)

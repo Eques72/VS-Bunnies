@@ -8,11 +8,11 @@ namespace BunnyPet;
 
 public sealed class BunConfig
 {
+    public bool IsImmortal { get; set; } = false;
+    public bool TemporalProtection { get; set; } = true;
     public float TemporalProtectionRadius { get; set; } = 6f;
     public float TemporalStabilityLossReductionPercent { get; set; } = 0.5f;
     public bool TemporalProtectionDebug { get; set; } = false;
-    public bool IsImmortal { get; set; } = false;
-    public bool TemporalProtection { get; set; } = true;
 }
 
 public sealed class BunnyPetModSystem : ModSystem
