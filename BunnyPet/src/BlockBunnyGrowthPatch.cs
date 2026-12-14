@@ -33,11 +33,7 @@ public static class BlockBunnyGrowthPatch
     [HarmonyPrefix]
     private static bool Prefix(Entity ___entity)
     {
-        if (!BunnyPetModSystem.Config.BlockGrowth)
-        {
-            return true;
-        }
-
-        return !BunnyPetModSystem.IsBabyBunny(___entity);
+        return !BunnyPetModSystem.IsBabyBunny(___entity)
+            || BunnyGrowthState.IsAllowed(___entity);
     }
 }

@@ -12,7 +12,6 @@ public sealed class BunConfig
     public float TemporalStabilityLossReductionPercent { get; set; } = 0.5f;
     public bool TemporalProtectionDebug { get; set; } = false;
     public bool IsImmortal { get; set; } = false;
-    public bool BlockGrowth { get; set; } = false;
     public bool TemporalProtection { get; set; } = true;
 }
 

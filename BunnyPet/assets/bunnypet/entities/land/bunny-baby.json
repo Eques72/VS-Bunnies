@@ -165,7 +165,7 @@
 			{ 
 				code: "grow",
 				hoursToGrow: 168,
-				adultEntityCodes: ["hare-{type}-adult-{gender}"],
+				adultEntityCodes: ["bunnypet:bunny-{type}-adult-{gender}"]
 			},
 			{ 
 				code: "taskai",

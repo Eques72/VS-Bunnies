@@ -94,7 +94,7 @@ public sealed class TemporalProtectionSystem : ModSystem
         }
     }
 
-    private void ClearPlayerState(IServerPlayer player)
+    private void ClearPlayerState(IPlayer player)
     {
         player.Entity.WatchedAttributes.SetBool(ActiveAttribute, false);
         player.Entity.WatchedAttributes.SetDouble(MultiplierAttribute, 1);
