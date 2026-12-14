@@ -6,7 +6,7 @@
 	variantgroups:  [ 
 		{ code: "type", states: ["arctic", "cape", "european", "indian", "jackblack", "scrub"]},
 		{ code: "age", states: ["baby"] },
-		{ code: "gender", states: ["male", "female"] },
+		{ code: "gender", states: ["male", "female"] }
 	] ,
 	hitboxSize: { x: 0.4, y: 0.3 },
 	eyeHeight: 0.4,
@@ -155,7 +155,7 @@
 	},
 	server: {
 		behaviors: [
-			{ code: "repulseagents" }, 
+			{ code: "repulseagents" },
 			{ code: "controlledphysics", stepHeight: 1.1251 },
 			{ code: "health", currenthealth: 3, maxhealth: 3 },
 			{ code: "deaddecay", hoursToDecay: 96, decayedBlock: "carcass-tiny" },
@@ -165,7 +165,7 @@
 			{ 
 				code: "grow",
 				hoursToGrow: 168,
-				adultEntityCodes: ["hare-{type}-adult-{gender}"],
+				adultEntityCodes: ["bunnypet:bunny-{type}-adult-{gender}"]
 			},
 			{ 
 				code: "taskai",
