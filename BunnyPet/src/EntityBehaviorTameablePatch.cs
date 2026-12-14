@@ -6,8 +6,8 @@ using Vintagestory.API.Common.Entities;
 
 namespace BunnyPet;
 
-[HarmonyPatch(typeof(EntityBehaviorTameable), nameof(EntityBehaviorTameable.Initialize))]
-public static class EntityBehaviorTameableGrowthPatch
+[HarmonyPatch(typeof(EntityBehaviorTameable), nameof(EntityBehaviorTameable.OnInteract))]
+public static class EntityBehaviorTameableGrowthInteractionPatch
 {
     public static readonly string[] StopGrowthPlants =
     [
@@ -19,16 +19,6 @@ public static class EntityBehaviorTameableGrowthPatch
         "game:flower-horsetail-free"
     ];
 
-    [HarmonyPostfix]
-    private static void Postfix(Entity ___entity)
-    {
-        BunnyGrowthState.EnsureInitialized(___entity);
-    }
-}
-
-[HarmonyPatch(typeof(EntityBehaviorTameable), nameof(EntityBehaviorTameable.OnInteract))]
-public static class EntityBehaviorTameableGrowthInteractionPatch
-{
     [HarmonyPrefix]
     private static bool Prefix(
         Entity ___entity,
@@ -37,7 +27,8 @@ public static class EntityBehaviorTameableGrowthInteractionPatch
         EnumInteractMode mode,
         ref EnumHandling handled)
     {
-        if (mode != EnumInteractMode.Interact
+        if (___entity.World.Side != EnumAppSide.Server
+            || mode != EnumInteractMode.Interact
             || !BunnyPetModSystem.IsBabyBunny(___entity)
             || byEntity is not EntityPlayer player
             || itemslot?.Itemstack?.Collectible?.Code == null)
@@ -60,24 +51,27 @@ public static class EntityBehaviorTameableGrowthInteractionPatch
         }
 
         var plantCodeString = $"{plantCode.Domain}:{plantCode.Path}";
-        bool? growthAllowed = null;
-        if (Array.IndexOf(EntityBehaviorTameableGrowthPatch.StopGrowthPlants, plantCodeString) >= 0)
+        string? replacementCode = null;
+        if (Array.IndexOf(EntityBehaviorTameableGrowthInteractionPatch.StopGrowthPlants, plantCodeString) >= 0)
         {
-            growthAllowed = false;
+            replacementCode = BunnyBabyReplacement.GetDwarfCode(___entity);
         }
-        else if (Array.IndexOf(EntityBehaviorTameableGrowthPatch.AllowGrowthPlants, plantCodeString) >= 0)
+        else if (Array.IndexOf(EntityBehaviorTameableGrowthInteractionPatch.AllowGrowthPlants, plantCodeString) >= 0)
         {
-            growthAllowed = true;
+            replacementCode = BunnyBabyReplacement.GetNormalCode(___entity);
         }
 
-        if (growthAllowed == null)
+        if (replacementCode == null)
         {
             return true;
         }
 
-        BunnyGrowthState.SetAllowed(___entity, growthAllowed.Value);
-        itemslot.TakeOut(1);
-        itemslot.MarkDirty();
+        if (BunnyBabyReplacement.TryReplace(___entity, replacementCode))
+        {
+            itemslot.TakeOut(1);
+            itemslot.MarkDirty();
+        }
+
         handled = EnumHandling.PreventDefault;
         return false;
     }

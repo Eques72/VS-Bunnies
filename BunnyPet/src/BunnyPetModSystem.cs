@@ -17,6 +17,8 @@ public sealed class BunConfig
 
 public sealed class BunnyPetModSystem : ModSystem
 {
+    internal static string BunnyDomain = "bunnypet";
+
     internal static BunConfig Config { get; private set; } = new();
 
     internal static bool IsBunny(Entity entity)
