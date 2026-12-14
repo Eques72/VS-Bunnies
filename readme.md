@@ -11,7 +11,7 @@ Requirements:
 
 ## Future Plans
 - [X] Conversion to Code mod
-- [ ] Adding an option to block baby bunny growth
+- [X] Adding an option to block baby bunny growth
 - [ ] Create additional interactions with bunnies
 - [X] Create a configuration file
 - [X] Slower sanity drain near pet bunnies
