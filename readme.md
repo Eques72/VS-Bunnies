@@ -1,6 +1,8 @@
 # Bunnies as a Pets
 
 Makes hares tameable through Pet AI and adds new pet behavior.
+<br>![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmods.vintagestory.at%2Fapi%2Fmod%2Fbunnypet&label=DOWNLOADS&query=%24.mod.downloads&style=for-the-badge&color=657449&labelColor=29251E)
+<br>![Follows](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmods.vintagestory.at%2Fapi%2Fmod%2Fbunnypet&label=FOLLOWS&query=%24.mod.follows&style=for-the-badge&color=657449&labelColor=29251E)
 
 ## Development Setup
 
